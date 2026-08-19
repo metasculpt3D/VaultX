@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useFileStore } from '@/store/fileStore';
 import { useUIStore } from '@/store/uiStore';
 import { fileService } from '@/services/fileService';
+import { getBaseApiUrl } from '@/services/api';
 import { FileItem, Folder } from '@/types';
 import { formatFileSize, formatDate, getFileIcon, getFileColor, truncateFileName } from '@/utils/helpers';
 
@@ -37,7 +38,7 @@ export default function DashboardPage() {
   const handleDownload = async (fileId: string) => {
     try {
       const token = localStorage.getItem('vaultx_token');
-      const url = `${process.env.NEXT_PUBLIC_API_URL}/files/${fileId}/download`;
+      const url = `${getBaseApiUrl()}/files/${fileId}/download`;
       const response = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
       });
